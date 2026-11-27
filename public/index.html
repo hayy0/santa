@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>🎄 우리가족 크리스마스 마니또</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
+<style>
+:root{
+  --green:#0f4c3a; --deep:#07261d; --red:#c8102e; --gold:#f6d26b; --cream:#fff8e7;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%}
+body{
+  font-family:'Jua','Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+  color:var(--cream);
+  background:radial-gradient(ellipse at 50% 0%, #1b6b52 0%, var(--green) 35%, var(--deep) 100%) fixed;
+  min-height:100vh; overflow-x:hidden;
+}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:1}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:50}
+
+/* 전구 줄 */
+.lights{position:fixed;top:0;left:0;right:0;height:46px;z-index:5;display:flex;justify-content:space-around;pointer-events:none;
+  background:linear-gradient(#0000,#0000)}
+.lights::before{content:"";position:absolute;top:8px;left:-2%;right:-2%;height:18px;border-bottom:2px solid #1a1a1a;border-radius:0 0 50% 50%/0 0 100% 100%}
+.bulb{width:12px;height:18px;border-radius:50% 50% 55% 55%;margin-top:20px;animation:blink 2.4s infinite;position:relative}
+.bulb::before{content:"";position:absolute;top:-5px;left:2px;width:8px;height:6px;background:#333;border-radius:2px}
+.bulb:nth-child(4n+1){background:#ff4d5e;box-shadow:0 0 12px 3px #ff4d5e99;animation-delay:0s}
+.bulb:nth-child(4n+2){background:#ffd84d;box-shadow:0 0 12px 3px #ffd84d99;animation-delay:.6s}
+.bulb:nth-child(4n+3){background:#5bd68a;box-shadow:0 0 12px 3px #5bd68a99;animation-delay:1.2s}
+.bulb:nth-child(4n+4){background:#6bb8ff;box-shadow:0 0 12px 3px #6bb8ff99;animation-delay:1.8s}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.35}}
+
+main{position:relative;z-index:10;max-width:520px;margin:0 auto;padding:78px 20px 60px;text-align:center}
+h1{margin:0 0 6px;font-weight:400;font-size:2rem;color:var(--gold);text-shadow:0 2px 0 #7a1020,0 0 18px #f6d26b55;letter-spacing:.5px;line-height:1.25}
+.sub{margin:0 0 26px;opacity:.88;font-size:1.02rem;line-height:1.5}
+.card{background:#fff8e714;border:2px solid #f6d26b66;border-radius:22px;padding:22px 18px;backdrop-filter:blur(3px);box-shadow:0 10px 30px #0006}
+.card h2{margin:0 0 14px;font-weight:400;font-size:1.35rem}
+
+.people{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.person{font-family:inherit;font-size:1.25rem;padding:16px 8px;border-radius:16px;border:2px solid var(--gold);background:linear-gradient(#d8213d,#a50c25);color:#fff;cursor:pointer;
+  box-shadow:0 5px 0 #6b0716;transition:transform .08s, box-shadow .08s;position:relative}
+.person:active{transform:translateY(4px);box-shadow:0 1px 0 #6b0716}
+.person:last-child:nth-child(odd){grid-column:1 / -1}
+.person[disabled]{background:#2c4a40;border-color:#ffffff33;box-shadow:none;color:#ffffff88;cursor:not-allowed}
+.person .tag{display:block;font-size:.78rem;opacity:.9;margin-top:2px}
+
+.btn{font-family:inherit;font-size:1.15rem;border:none;border-radius:999px;padding:13px 26px;cursor:pointer;color:#3a2600;background:linear-gradient(#ffe699,#f1bd3a);box-shadow:0 4px 0 #a47410}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #a47410}
+.btn.ghost{background:transparent;color:var(--cream);border:2px solid #fff8e766;box-shadow:none}
+.row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+
+.progress{margin-top:22px;font-size:.95rem;opacity:.9}
+.dots{display:flex;gap:8px;justify-content:center;margin-top:8px;flex-wrap:wrap}
+.dot{padding:4px 11px;border-radius:999px;border:1px solid #fff8e755;font-size:.85rem}
+.dot.on{background:var(--gold);color:#4a3300;border-color:var(--gold)}
+
+/* 선물 상자 */
+.gift{width:170px;height:170px;margin:12px auto 6px;position:relative;cursor:pointer;display:block;border:none;background:none;padding:0;font-family:inherit}
+.gift .box{position:absolute;bottom:0;left:10px;right:10px;height:98px;background:linear-gradient(90deg,#b30d28,#e0233f 50%,#b30d28);border-radius:6px;box-shadow:inset 0 -8px 0 #0003}
+.gift .box::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:22px;margin-left:-11px;background:linear-gradient(90deg,#e2ae2c,#ffe38a,#e2ae2c)}
+.gift .lid{position:absolute;top:36px;left:2px;right:2px;height:40px;background:linear-gradient(90deg,#c20f2c,#ee2b49 50%,#c20f2c);border-radius:8px;box-shadow:0 5px 0 #0003;transition:transform .7s cubic-bezier(.2,.9,.3,1.2),opacity .7s;z-index:2}
+.gift .lid::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:22px;margin-left:-11px;background:linear-gradient(90deg,#e2ae2c,#ffe38a,#e2ae2c)}
+.gift .bow{position:absolute;top:6px;left:50%;margin-left:-28px;width:56px;height:36px;z-index:3;transition:transform .7s,opacity .7s;
+  background:radial-gradient(circle at 25% 60%,#ffe38a 0 14px,#0000 15px),radial-gradient(circle at 75% 60%,#ffe38a 0 14px,#0000 15px),radial-gradient(circle at 50% 70%,#e2ae2c 0 8px,#0000 9px)}
+.gift.shake{animation:shake .6s}
+.gift.open .lid{transform:translateY(-70px) rotate(-18deg);opacity:0}
+.gift.open .bow{transform:translateY(-80px) rotate(14deg);opacity:0}
+@keyframes shake{0%,100%{transform:rotate(0)}15%{transform:rotate(-9deg)}30%{transform:rotate(8deg)}45%{transform:rotate(-7deg)}60%{transform:rotate(6deg)}75%{transform:rotate(-3deg)}}
+.hint{opacity:.85;margin:8px 0 0;font-size:1rem}
+
+.reveal{margin:6px 0 4px}
+.sealed{display:inline-block;background:#fff8e7;color:#7a1020;border-radius:14px;padding:26px 34px;font-size:1.25rem;cursor:pointer;border:3px dashed #c8102e;box-shadow:0 6px 0 #0004;transform:rotate(-2deg)}
+.target{font-size:3.1rem;color:var(--gold);text-shadow:0 3px 0 #7a1020,0 0 24px #f6d26b88;margin:8px 0;animation:pop .6s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{from{transform:scale(.3);opacity:0}to{transform:scale(1);opacity:1}}
+.small{font-size:.92rem;opacity:.8;line-height:1.6;margin-top:14px}
+.err{background:#7a1020cc;border:1px solid #ff9aa8;border-radius:12px;padding:10px 12px;margin-top:14px;font-size:.95rem}
+.hidden{display:none!important}
+.demo{position:fixed;bottom:0;left:0;right:0;z-index:60;background:#ffd84d;color:#3a2600;text-align:center;padding:6px;font-size:.9rem}
+input{font-family:inherit;font-size:1.2rem;padding:12px 14px;border-radius:12px;border:2px solid var(--gold);background:#fff8e7;color:#3a2600;width:160px;text-align:center;margin-top:6px}
+footer{position:relative;z-index:10;text-align:center;opacity:.6;font-size:.85rem;padding-bottom:30px}
+</style>
+</head>
+<body>
+<canvas id="snow"></canvas>
+<canvas id="confetti"></canvas>
+<div class="lights" id="lights"></div>
+
+<main>
+  <div style="font-size:2.4rem">🎄🎅🎁</div>
+  <h1>우리가족<br>크리스마스 마니또</h1>
+  <p class="sub">쉿! 나만 아는 비밀 짝꿍을 뽑아봐요 🤫<br>내 결과는 나만 볼 수 있어요.</p>
+
+  <div id="demoBar" class="demo hidden">🧪 테스트 모드 — 서버 없이 가짜 결과로 화면만 확인 중 (실제 매칭과 무관)</div>
+  <section id="view" class="card"><h2>불러오는 중… ❄️</h2></section>
+
+  <div class="progress" id="progress"></div>
+</main>
+<footer>Merry Christmas &amp; Happy New Year ✨</footer>
+
+<script>
+(function(){
+  "use strict";
+  var DEMO = /[?&]demo=1/.test(location.search);
+  var PEOPLE = [], pinRequired = false;
+  var picked = null, stage = "loading", shown = false, busy = false, errMsg = "", result = null, pin = "";
+  var view = document.getElementById("view");
+  if (DEMO) document.getElementById("demoBar").classList.remove("hidden");
+
+  (function(){var l=document.getElementById("lights"),n=Math.ceil(window.innerWidth/38);for(var i=0;i<n;i++){var b=document.createElement("div");b.className="bulb";l.appendChild(b);}})();
+  (function(){
+    var c=document.getElementById("snow"),x=c.getContext("2d"),W,H,f=[];
+    function size(){W=c.width=innerWidth;H=c.height=innerHeight;} size(); addEventListener("resize",size);
+    for(var i=0;i<70;i++)f.push({x:Math.random()*2000,y:Math.random()*1200,r:Math.random()*2.6+.8,s:Math.random()*.8+.4,d:Math.random()*6.28});
+    (function t(){x.clearRect(0,0,W,H);x.fillStyle="rgba(255,255,255,.85)";f.forEach(function(p){p.y+=p.s;p.d+=.01;p.x+=Math.sin(p.d)*.4;if(p.y>H+5){p.y=-5;p.x=Math.random()*W;}if(p.x>W+5)p.x=-5;x.beginPath();x.arc(p.x,p.y,p.r,0,6.283);x.fill();});requestAnimationFrame(t);})();
+  })();
+  function confetti(){
+    var c=document.getElementById("confetti"),x=c.getContext("2d");c.width=innerWidth;c.height=innerHeight;
+    var cols=["#ff4d5e","#ffd84d","#5bd68a","#6bb8ff","#ffffff"],ps=[];
+    for(var i=0;i<140;i++)ps.push({x:c.width/2,y:c.height*.42,vx:(Math.random()-.5)*14,vy:-Math.random()*13-3,w:Math.random()*8+4,h:Math.random()*5+3,r:Math.random()*6,vr:(Math.random()-.5)*.4,col:cols[i%5],l:0});
+    (function s(){x.clearRect(0,0,c.width,c.height);var a=false;ps.forEach(function(p){p.vy+=.32;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;p.l++;if(p.y<c.height+20&&p.l<160){a=true;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.col;x.fillRect(-p.w/2,-p.h/2,p.w,p.h);x.restore();}});if(a)requestAnimationFrame(s);else x.clearRect(0,0,c.width,c.height);})();
+  }
+  function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
+  function sleep(ms){return new Promise(function(r){setTimeout(r,ms);});}
+
+  async function fetchTarget(name){
+    if (DEMO){
+      var others = PEOPLE.filter(function(p){return p!==name;});
+      return others[Math.floor(Math.random()*others.length)];
+    }
+    var r = await fetch("/api/reveal",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:name,pin:pin})});
+    var j = await r.json().catch(function(){return {};});
+    if (!r.ok) throw {userMsg:j.error||"뽑기에 실패했어요. 잠시 후 다시 눌러주세요."};
+    return j.target;
+  }
+
+  function render(){
+    view.textContent = "";
+    if (stage==="loading") view.appendChild(el("h2",null,"불러오는 중… ❄️"));
+    else if (stage==="error"){ view.appendChild(el("h2",null,"앗, 문제가 생겼어요 🥲")); view.appendChild(el("div","err",errMsg)); }
+    else if (stage==="pick"){
+      view.appendChild(el("h2",null,"나는 누구일까요? 🎅"));
+      var g=el("div","people");
+      PEOPLE.forEach(function(n){var b=el("button","person",n);b.addEventListener("click",function(){picked=n;pin="";errMsg="";stage="confirm";render();});g.appendChild(b);});
+      view.appendChild(g);
+      var s=el("p","small","본인 이름을 정확히 눌러주세요.");view.appendChild(s);
+    }
+    else if (stage==="confirm"){
+      view.appendChild(el("h2",null,picked+" 님이 맞나요? 🤔"));
+      var inp=null;
+      if (pinRequired && !DEMO){
+        view.appendChild(el("p","hint","받은 PIN을 입력해 주세요 🔑"));
+        inp=el("input");inp.type="password";inp.inputMode="numeric";inp.autocomplete="off";inp.maxLength=20;inp.value=pin;
+        view.appendChild(inp);
+      }
+      var r=el("div","row"),yes=el("button","btn","네, 맞아요!"),no=el("button","btn ghost","아니에요");
+      yes.addEventListener("click",function(){if(inp)pin=inp.value;stage="gift";render();});
+      no.addEventListener("click",function(){picked=null;stage="pick";render();});
+      r.appendChild(yes);r.appendChild(no);view.appendChild(r);
+    }
+    else if (stage==="gift"){
+      view.appendChild(el("h2",null,picked+" 님의 마니또는?"));
+      var gift=el("button","gift");gift.id="gift";gift.setAttribute("aria-label","선물 상자 열기");
+      gift.appendChild(el("div","box"));gift.appendChild(el("div","lid"));gift.appendChild(el("div","bow"));
+      gift.addEventListener("click",onDraw);view.appendChild(gift);
+      view.appendChild(el("p","hint",busy?"뽑는 중… 🎲":"선물 상자를 눌러보세요! 🎁"));
+      if (errMsg) view.appendChild(el("div","err",errMsg));
+      var back=el("div","row"),bb=el("button","btn ghost","← 이름 다시 고르기");
+      bb.addEventListener("click",function(){if(busy)return;picked=null;stage="pick";errMsg="";render();});
+      back.appendChild(bb);view.appendChild(back);
+    }
+    else if (stage==="result"){
+      view.appendChild(el("h2",null,picked+" 님의 마니또는"));
+      var box=el("div","reveal");
+      if (shown){ box.appendChild(el("div","target","🎁 "+result)); box.appendChild(el("p","hint","몰래몰래 선물 준비하기! 🤫")); }
+      else { var sl=el("div","sealed","💌 눌러서 확인하기");sl.addEventListener("click",function(){shown=true;render();confetti();});box.appendChild(sl); }
+      view.appendChild(box);
+      var row=el("div","row");
+      if (shown){var hide=el("button","btn","🙈 가리기");hide.addEventListener("click",function(){shown=false;render();});row.appendChild(hide);}
+      var home=el("button","btn ghost","처음으로");home.addEventListener("click",function(){picked=null;result=null;shown=false;pin="";stage="pick";render();});
+      row.appendChild(home);view.appendChild(row);
+      view.appendChild(el("p","small","결과는 본인 화면에서만 보여요.\n다시 확인하려면 같은 이름으로 다시 들어오면 돼요."));
+      view.lastChild.style.whiteSpace="pre-line";
+    }
+  }
+
+  async function onDraw(){
+    if (busy) return; busy=true; errMsg="";
+    var gift=document.getElementById("gift"); if(gift)gift.classList.add("shake");
+    var hint=view.querySelector(".hint"); if(hint)hint.textContent="뽑는 중… 🎲";
+    try{
+      var t=await fetchTarget(picked);
+      await sleep(650); if(gift)gift.classList.add("open"); confetti(); await sleep(900);
+      result=t; shown=true; stage="result";
+    }catch(e){
+      errMsg=(e&&e.userMsg)?e.userMsg:"뽑기에 실패했어요. 잠시 후 다시 눌러주세요.";
+      if(e&&e.userMsg&&/PIN/.test(e.userMsg)) stage="confirm";
+    }
+    busy=false; render();
+  }
+
+  async function init(){
+    render();
+    try{
+      if (DEMO){ PEOPLE=["윤영","윤아","진호","송조","근성"]; }
+      else {
+        var r=await fetch("/api/reveal"); var j=await r.json();
+        if(!r.ok) throw {m:j.error||"서버 설정을 확인해 주세요."};
+        PEOPLE=j.people; pinRequired=j.pinRequired;
+      }
+      stage="pick"; render();
+    }catch(e){ stage="error"; errMsg=(e&&e.m)||"서버에 연결하지 못했어요."; render(); }
+  }
+  init();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>마니또 점검 모드</title>
+<style>
+body{font-family:system-ui,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;max-width:640px;margin:30px auto;padding:0 16px;color:#222}
+h1{font-size:1.3rem} input,button{font-size:1rem;padding:8px 12px;margin:4px 4px 4px 0}
+.ok{color:#0a7d33;font-weight:700}.ng{color:#c8102e;font-weight:700}
+table{border-collapse:collapse;margin:10px 0}td,th{border:1px solid #ccc;padding:6px 10px;text-align:center}
+.diag{background:#eee;color:#999}.box{background:#f6f6f6;border-radius:8px;padding:10px 14px;margin:10px 0}
+</style></head><body>
+<h1>🧪 마니또 로직 점검 (개발자용)</h1>
+<div class="box">실제 매칭 결과는 표시하지 않아요. 통과/실패 여부와 시뮬레이션 통계만 보여요.</div>
+<input id="key" type="password" placeholder="ADMIN_KEY"> <input id="n" type="number" value="20000" style="width:100px"> 회
+<button id="go">점검 실행</button>
+<a href="/?demo=1">▶ 화면 테스트(가짜 결과)</a>
+<div id="out"></div>
+<script>
+function mk(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+document.getElementById("go").onclick=async function(){
+  var out=document.getElementById("out");out.textContent="실행 중…";
+  var r=await fetch("/api/admin?key="+encodeURIComponent(document.getElementById("key").value)+"&n="+document.getElementById("n").value);
+  var j=await r.json();out.textContent="";
+  if(!r.ok){out.appendChild(mk("p","ng",j.error||"오류"));return}
+  function line(ok,txt){var p=mk("p");p.appendChild(mk("span",ok?"ok":"ng",ok?"✔ ":"✘ "));p.appendChild(document.createTextNode(txt));out.appendChild(p)}
+  line(j.failures===0,"시뮬레이션 "+j.runs+"회: 규칙 위반 "+j.failures+"건 (자기 자신 / 중복 / 누락)");
+  line(j.seedSet,"SEED 환경변수 "+(j.seedSet?"설정됨":"없음"));
+  if(j.real){line(j.real.noSelf,"실제 SEED 결과: 자기 자신 없음");line(j.real.oneToOne,"실제 SEED 결과: 1:1 매핑(중복 없음)");line(j.real.coversAll,"실제 SEED 결과: 5명 전원 포함")}
+  line(true,"PIN 설정 인원: "+j.pinsConfigured+"명 "+(j.pinsConfigured===0?"(PIN 미사용)":""));
+  out.appendChild(mk("p",null,"쌍방(서로 뽑기) 발생 비율: "+(j.mutualRate*100).toFixed(1)+"%"));
+  out.appendChild(mk("p",null,"뽑는 사람(행) → 뽑힌 사람(열) 분포 — 대각선 0, 나머지는 고르게:"));
+  var t=document.createElement("table"),h=document.createElement("tr");h.appendChild(mk("th",null,""));
+  j.people.forEach(function(p){h.appendChild(mk("th",null,p))});t.appendChild(h);
+  j.matrix.forEach(function(row,i){var tr=document.createElement("tr");tr.appendChild(mk("th",null,j.people[i]));
+    row.forEach(function(v,k){tr.appendChild(mk("td",i===k?"diag":"",v))});t.appendChild(tr)});
+  out.appendChild(t);
+};
+</script></body></html>
